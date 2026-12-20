@@ -52,3 +52,16 @@ source_manifest_sha256: 17d99d7d3e734d87e0865183594a8f035e452bbef70d915c8ff315cf
 ```
 
 The stripped node's file paths and hashes never reach the bundle. That is asserted by exit code 2, not by inspection.
+
+## 6. Exact commands used
+
+```
+npm install ajv@8 ajv-formats@3 canonicalize@2 typescript@5
+node scripts/compile-public-widgets.mjs      # validate, filter, JCS, digest
+node tests/invariants.mjs                    # 9 mutation tests
+node tests/strict-report.mjs                 # 15 strict-mode complaints
+npx tsc --noEmit --strict --target ES2020 --lib ES2020,DOM --module ESNext \
+  --moduleResolution bundler src/state/proof-drawer-fsm.ts
+```
+
+Node 20.20.2, npm 10.8.2. Ajv 8.20.0, ajv-formats 3.0.1, canonicalize 2.1.0.
